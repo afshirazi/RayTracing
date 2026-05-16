@@ -87,6 +87,7 @@ impl Integrator for SimplePathIntegrator {
             let li_sample = light.sample_li(&ctx, sampler.get_2d(), lambdas);
             if let Some(ls) = li_sample
                 && ls.pdf > 0.0
+                && !bsdf_lookup.is_zero()
             {
                 color_buf += ls.radiance * bsdf_lookup / ls.pdf;
             }
