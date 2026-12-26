@@ -14,7 +14,6 @@ use crate::{
 use super::{LightLiSample, LightSampleContext, LightType};
 
 pub struct PointLight {
-    pub pos: Vec3,
     spectrum: DenselySampledSpectrum,
     scale: f32,
     transform: Transform,
@@ -24,7 +23,6 @@ impl PointLight {
     pub fn new(pos: Vec3, scale: f32, spectrum: &impl Spectrum) -> PointLight {
         let transform = Transform::translate(&-&pos);
         PointLight {
-            pos,
             spectrum: DenselySampledSpectrum::new(
                 spectrum,
                 MIN_LAMBDA as usize,

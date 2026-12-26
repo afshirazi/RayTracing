@@ -18,12 +18,17 @@ pub fn sample_uniform_disk_concentric(u: (f32, f32)) -> (f32, f32) {
     if u_offset == (0.0, 0.0) {
         return u_offset;
     }
-    
-    
+
     let (r, theta) = if u_offset.0.abs() > u_offset.1.abs() {
-        (u_offset.0, f32::consts::FRAC_PI_4 * (u_offset.1 / u_offset.0))
+        (
+            u_offset.0,
+            f32::consts::FRAC_PI_4 * (u_offset.1 / u_offset.0),
+        )
     } else {
-        (u_offset.1, f32::consts::FRAC_PI_4 * (u_offset.0 / u_offset.1))
+        (
+            u_offset.1,
+            f32::consts::FRAC_PI_4 * (u_offset.0 / u_offset.1),
+        )
     };
     (r * theta.cos(), r * theta.sin())
 }

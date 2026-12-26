@@ -1,5 +1,3 @@
-use std::{f32, ops::Index};
-
 use crate::spectrum::{
     N_SPECTRUM_SAMPLES, Spectrum,
     sampled_spectrum::{SampledSpectrum, SampledWavelengths},

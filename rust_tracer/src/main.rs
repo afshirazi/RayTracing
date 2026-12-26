@@ -28,27 +28,27 @@ mod spectrum;
 fn main() {
     let mut img = RgbImage::new(1600, 900);
 
-    let _dielectric = DielectricBxdf::new(TrowbridgeReitzDistribution::zero(), 1.6);
-    let _conductor = ConductorBxdf::new(
+    let dielectric = DielectricBxdf::new(TrowbridgeReitzDistribution::zero(), 1.6);
+    let conductor = ConductorBxdf::new(
         TrowbridgeReitzDistribution::zero(),
         SampledSpectrum::new([0.1, 0.3, 1.4, 0.0]),
         SampledSpectrum::new([3.1, 2.8, 2.0, 0.0]),
     );
-    let diffuse = DiffuseBxdf::new(SampledSpectrum::new([0.4, 0.2, 0.76, 0.0]));
+    let _diffuse = DiffuseBxdf::new(SampledSpectrum::new([0.4, 0.2, 0.76, 0.0]));
     let lambdas = SampledWavelengths::sample_uniform(rand::random(), None, None);
     let piecewise_spec =
         PiecewiseLinearSpectrum::new(vec![400., 500., 600., 700.], vec![0.85, 0.43, 0.16, 0.52]);
 
     let objects = vec![
-        // Object::Circle(Circle::from_color(
-        //     Vec3::new(2.0, -1.0, -6.0),
-        //     2.0,
-        //     Bxdfs::Dielectric(dielectric),
-        // )),
         Object::Circle(Circle::from_color(
-            Vec3::new(-4.0, 5.0, -7.0),
+            Vec3::new(2.0, -1.0, -5.0),
             2.0,
-            Bxdfs::Diffuse(diffuse),
+            Bxdfs::Dielectric(dielectric),
+        )),
+        Object::Circle(Circle::from_color(
+            Vec3::new(-4.0, 7.0, -7.0),
+            3.5,
+            Bxdfs::Conductor(conductor),
         )),
         Object::Triangle(Triangle::from_color(
             Vec3::new(-4.5, -3.0, -9.0),
@@ -90,10 +90,10 @@ fn main() {
         Vec3::new(0.0, 1.0, 0.0),
         Vec3::new(0.0, 0.0, -1.0),
         90_f64.to_radians(),
-        5,
+        20,
     );
 
     camera.render(&objects, &light_sampler, &lambdas, &mut img);
 
-    img.save("20261226_light_sample_1.png").unwrap();
+    img.save("20261226_light_sample_3.png").unwrap();
 }

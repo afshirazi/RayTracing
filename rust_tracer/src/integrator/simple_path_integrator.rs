@@ -1,9 +1,7 @@
 use crate::{
     bxdf::Bxdf,
     integrator::Integrator,
-    light::{
-        Light, LightSampleContext, LightSampler, LightSamplers, PointLight, SampledLight,
-    },
+    light::{Light, LightSampleContext, LightSampler, LightSamplers, SampledLight},
     math::Vec3,
     objects::{Object, RayOps},
     sampler::Sampler,
@@ -16,33 +14,6 @@ use crate::{
 pub struct SimplePathIntegrator;
 
 impl Integrator for SimplePathIntegrator {
-    fn shadow_rays<'a>(
-        point: &Vec3,
-        main_obj: &Object,
-        objects: &[Object],
-        lights: &'a [PointLight],
-    ) -> Vec<&'a PointLight> {
-        let mut vis_lights = vec![];
-
-        'light_loop: for light in lights {
-            let light_dir = (&light.pos - point).norm();
-
-            for object in objects {
-                if object == main_obj {
-                    continue;
-                }
-
-                if object.get_intersect(&light_dir, point).is_some() {
-                    continue 'light_loop;
-                }
-            }
-
-            vis_lights.push(light);
-        }
-
-        vis_lights
-    }
-
     fn incident_radiance(
         ray: &Vec3,
         origin: &Vec3,

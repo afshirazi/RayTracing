@@ -110,7 +110,9 @@ impl Matrix<4> {
 
 // for now, just multiplies normally. TODO: look into propagating error https://pbr-book.org/4ed/Utilities/Mathematical_Infrastructure#Error-FreeTransformations
 fn inner_product(nums: &[f32]) -> f32 {
-    nums.as_chunks::<2>().0.iter()
+    nums.as_chunks::<2>()
+        .0
+        .iter()
         .map(|c| c[0] * c[1])
         .reduce(|a, b| a + b)
         .expect("Should not be empty")
