@@ -2,8 +2,8 @@ use std::todo;
 
 use crate::{
     light::Light,
-    math::{Vec3, sample_uniform_triangle},
-    objects::{RayOps, Triangle},
+    math::Vec3,
+    objects::Triangle,
     sampler::Sample2d,
     spectrum::{
         MAX_LAMBDA, MIN_LAMBDA, Spectrum,
@@ -33,7 +33,7 @@ impl AreaLight {
 }
 
 impl Light for AreaLight {
-    fn phi(&self, lambdas: &SampledWavelengths) -> SampledSpectrum {
+    fn phi(&self, _lambdas: &SampledWavelengths) -> SampledSpectrum {
         todo!()
     }
 
@@ -52,14 +52,14 @@ impl Light for AreaLight {
         let (p, n, pdf_area) = self.shape.sample(u);
         let w_i = (&p - &ctx.point).norm();
         let emitted_light = self.radiance(&p, &n, (0.0, 0.0), &-&w_i, lambdas);
-        let pdf = pdf_area * Vec3::euclid_dist_sq(&p, &ctx.point) / &n.dot(&-&w_i).abs();
+        let pdf = pdf_area * Vec3::euclid_dist_sq(&p, &ctx.point) / n.dot(&-&w_i).abs();
         match emitted_light.is_zero() {
             true => None,
             false => Some(LightLiSample::new(emitted_light, w_i, pdf)),
         }
     }
 
-    fn pdf_li(&self, ctx: &LightSampleContext, w_i: Vec3) -> f32 {
+    fn pdf_li(&self, _ctx: &LightSampleContext, _w_i: Vec3) -> f32 {
         todo!()
     }
 

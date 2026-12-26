@@ -1,4 +1,4 @@
-use crate::light::{LightSampler, LightSamplers, Lights, PointLight};
+use crate::light::{LightSamplers, PointLight};
 use crate::math::Vec3;
 use crate::objects::Object;
 use crate::sampler::Sampler;

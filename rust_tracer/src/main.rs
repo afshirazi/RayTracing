@@ -9,9 +9,8 @@ use crate::{
         Bxdfs, conductor_bxdf::ConductorBxdf, dielectric_bxdf::DielectricBxdf,
         diffuse_bxdf::DiffuseBxdf, trowbridge_reitz_distribution::TrowbridgeReitzDistribution,
     },
-    light::{AreaLight, LightSampler, LightSamplers, Lights, UniformLightSampler},
+    light::{AreaLight, LightSamplers, Lights, UniformLightSampler},
     spectrum::{
-        densely_sampled_spectrum::DenselySampledSpectrum,
         piecewise_linear_spectrum::PiecewiseLinearSpectrum,
         sampled_spectrum::{SampledSpectrum, SampledWavelengths},
     },
@@ -29,8 +28,8 @@ mod spectrum;
 fn main() {
     let mut img = RgbImage::new(1600, 900);
 
-    let dielectric = DielectricBxdf::new(TrowbridgeReitzDistribution::zero(), 1.6);
-    let conductor = ConductorBxdf::new(
+    let _dielectric = DielectricBxdf::new(TrowbridgeReitzDistribution::zero(), 1.6);
+    let _conductor = ConductorBxdf::new(
         TrowbridgeReitzDistribution::zero(),
         SampledSpectrum::new([0.1, 0.3, 1.4, 0.0]),
         SampledSpectrum::new([3.1, 2.8, 2.0, 0.0]),

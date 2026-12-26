@@ -3,7 +3,7 @@ use rand::random;
 
 use crate::{
     integrator::{Integrator, simple_path_integrator::SimplePathIntegrator},
-    light::{LightSamplers, PointLight},
+    light::LightSamplers,
     math::Vec3,
     objects::Object,
     sampler::IndependentSampler,

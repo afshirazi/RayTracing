@@ -2,7 +2,7 @@ use crate::{
     bxdf::Bxdf,
     integrator::Integrator,
     light::{
-        Light, LightSampleContext, LightSampler, LightSamplers, Lights, PointLight, SampledLight,
+        Light, LightSampleContext, LightSampler, LightSamplers, PointLight, SampledLight,
     },
     math::Vec3,
     objects::{Object, RayOps},

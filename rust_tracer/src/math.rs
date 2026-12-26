@@ -6,7 +6,6 @@ mod vec3;
 use std::f32;
 
 pub use frame::Frame;
-pub use matrix::Matrix;
 use num::complex::Complex32;
 pub use transform::Transform;
 pub use vec3::Vec3;
@@ -19,15 +18,13 @@ pub fn sample_uniform_disk_concentric(u: (f32, f32)) -> (f32, f32) {
     if u_offset == (0.0, 0.0) {
         return u_offset;
     }
-    let theta;
-    let r;
-    if u_offset.0.abs() > u_offset.1.abs() {
-        r = u_offset.0;
-        theta = f32::consts::FRAC_PI_4 * (u_offset.1 / u_offset.0);
+    
+    
+    let (r, theta) = if u_offset.0.abs() > u_offset.1.abs() {
+        (u_offset.0, f32::consts::FRAC_PI_4 * (u_offset.1 / u_offset.0))
     } else {
-        r = u_offset.1;
-        theta = f32::consts::FRAC_PI_4 * (u_offset.0 / u_offset.1);
-    }
+        (u_offset.1, f32::consts::FRAC_PI_4 * (u_offset.0 / u_offset.1))
+    };
     (r * theta.cos(), r * theta.sin())
 }
 
@@ -54,7 +51,7 @@ pub fn difference_of_products(a: f32, b: f32, c: f32, d: f32) -> f32 {
 }
 
 /// maps `u` (which is in [0, 1]^2) to barycentric coordinates for a triangle
-pub fn sample_uniform_triangle(u: Sample2d) -> [f32; 3] {
+pub fn sample_uniform_triangle(_u: Sample2d) -> [f32; 3] {
     todo!()
 }
 

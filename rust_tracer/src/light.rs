@@ -88,10 +88,10 @@ impl Light for Lights {
 
     fn radiance(
         &self,
-        point: &Vec3,
-        normal: &Vec3,
-        uv: (f32, f32),
-        w: &Vec3,
+        _point: &Vec3,
+        _normal: &Vec3,
+        _uv: (f32, f32),
+        _w: &Vec3,
         lambdas: &SampledWavelengths,
     ) -> SampledSpectrum {
         match self {

@@ -32,7 +32,7 @@ impl Bxdf for DiffuseBxdf {
         if w_o.z < 0.0 {
             w_i.z *= -1.0;
         }
-        let pdf = math::cosine_hemisphere_pdf(w_i.z.abs() as f32);
+        let pdf = math::cosine_hemisphere_pdf(w_i.z.abs());
         Some(BsdfSample::new(
             &self.reflectance * f32::consts::FRAC_1_PI,
             w_i,

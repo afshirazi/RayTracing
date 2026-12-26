@@ -1,6 +1,5 @@
 use crate::{
     bxdf::{Bsdf, Bxdfs, diffuse_bxdf::DiffuseBxdf},
-    light::LightLiSample,
     math::{Vec3, sample_uniform_triangle},
     sampler::Sample2d,
     spectrum::sampled_spectrum::SampledSpectrum,
