@@ -51,8 +51,16 @@ pub fn difference_of_products(a: f32, b: f32, c: f32, d: f32) -> f32 {
 }
 
 /// maps `u` (which is in [0, 1]^2) to barycentric coordinates for a triangle
-pub fn sample_uniform_triangle(_u: Sample2d) -> [f32; 3] {
-    todo!()
+pub fn sample_uniform_triangle(u: Sample2d) -> [f32; 3] {
+    let (b0, b1) = if u.0 < u.1 {
+        let t = u.0 / 2.0;
+        (t, u.1 - t)
+    } else {
+        let t = u.1 / 2.0;
+        (u.0 - t, t)
+    };
+
+    [b0, b1, 1.0 - b0 - b1]
 }
 
 /////////////// CONVENIENCE EXTENSIONS /////////////////////
