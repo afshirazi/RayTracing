@@ -3,7 +3,7 @@ use rand::random;
 
 use crate::{
     integrator::{Integrator, simple_path_integrator::SimplePathIntegrator},
-    light::PointLight,
+    light::{LightSamplers, PointLight},
     math::Vec3,
     objects::Object,
     sampler::IndependentSampler,
@@ -34,7 +34,7 @@ impl Camera {
     pub fn render(
         &self,
         objects: &[Object],
-        lights: &[PointLight],
+        lights: &LightSamplers,
         lambdas: &SampledWavelengths,
         img: &mut RgbImage,
     ) {

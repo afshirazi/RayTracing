@@ -1,4 +1,4 @@
-use crate::light::PointLight;
+use crate::light::{LightSampler, LightSamplers, Lights, PointLight};
 use crate::math::Vec3;
 use crate::objects::Object;
 use crate::sampler::Sampler;
@@ -21,7 +21,7 @@ pub trait Integrator {
         sampled_wavelengths: &SampledWavelengths,
         sampler: &impl Sampler,
         objects: &[Object],
-        lights: &[PointLight],
+        lights: &LightSamplers,
         src_obj: Option<&Object>,
         depth: u8,
     ) -> SampledSpectrum;

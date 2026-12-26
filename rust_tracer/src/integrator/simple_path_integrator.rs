@@ -1,7 +1,9 @@
 use crate::{
     bxdf::Bxdf,
     integrator::Integrator,
-    light::{Light, LightSampleContext, PointLight},
+    light::{
+        Light, LightSampleContext, LightSampler, LightSamplers, Lights, PointLight, SampledLight,
+    },
     math::Vec3,
     objects::{Object, RayOps},
     sampler::Sampler,
@@ -47,7 +49,7 @@ impl Integrator for SimplePathIntegrator {
         lambdas: &SampledWavelengths,
         sampler: &impl Sampler,
         objects: &[Object],
-        lights: &[PointLight],
+        light_sampler: &LightSamplers,
         src_obj: Option<&Object>,
         depth: u8,
     ) -> SampledSpectrum {
@@ -77,19 +79,21 @@ impl Integrator for SimplePathIntegrator {
 
         let w_o = ray * -1.0;
 
-        let vis_lights = Self::shadow_rays(&intr_point, intr_obj, objects, lights);
+        // let vis_lights = Self::shadow_rays(&intr_point, intr_obj, objects, lights);
         let ctx = LightSampleContext::new(intr_point.clone(), normal.clone());
+        let sampled_light = light_sampler.sample(&ctx, sampler.get_1d());
 
-        for light in vis_lights {
-            let light_dir = (&light.pos - &intr_point).norm();
+        if let Some(light) = sampled_light {
+            let SampledLight { light, prob } = light;
 
-            let bsdf_lookup = bsdf.f(&w_o, &light_dir);
             let li_sample = light.sample_li(&ctx, sampler.get_2d(), lambdas);
             if let Some(ls) = li_sample
                 && ls.pdf > 0.0
-                && !bsdf_lookup.is_zero()
             {
-                color_buf += ls.radiance * bsdf_lookup / ls.pdf;
+                let bsdf_lookup = bsdf.f(&w_o, &ls.w_i);
+                if !bsdf_lookup.is_zero() {
+                    color_buf += ls.radiance * bsdf_lookup / (prob * ls.pdf);
+                }
             }
         }
 
@@ -104,7 +108,7 @@ impl Integrator for SimplePathIntegrator {
                 lambdas,
                 sampler,
                 objects,
-                lights,
+                light_sampler,
                 Some(intr_obj),
                 depth - 1,
             ) * beta;

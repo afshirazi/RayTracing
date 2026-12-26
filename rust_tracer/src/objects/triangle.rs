@@ -16,7 +16,7 @@ pub struct Triangle {
 }
 
 impl Triangle {
-    pub fn from_color(a: Vec3, b: Vec3, c: Vec3, reflectance: SampledSpectrum) -> Triangle {
+    pub fn from_color(a: Vec3, b: Vec3, c: Vec3, reflectance: SampledSpectrum) -> Self {
         Triangle {
             a,
             b,
