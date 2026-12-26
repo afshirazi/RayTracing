@@ -12,6 +12,8 @@ pub use transform::Transform;
 pub use vec3::Vec3;
 pub use vec3::reflect;
 
+use crate::sampler::Sample2d;
+
 pub fn sample_uniform_disk_concentric(u: (f32, f32)) -> (f32, f32) {
     let u_offset = (2.0 * u.0 - 1.0, 2.0 * u.1 - 1.0); // map to [-1, 1]^2
     if u_offset == (0.0, 0.0) {
@@ -49,6 +51,11 @@ pub fn difference_of_products(a: f32, b: f32, c: f32, d: f32) -> f32 {
     let diff_of_prods = f32::mul_add(a, b, -cd);
     let error = f32::mul_add(-c, d, cd);
     diff_of_prods + error
+}
+
+/// maps `u` (which is in [0, 1]^2) to barycentric coordinates for a triangle
+pub fn sample_uniform_triangle(u: Sample2d) -> [f32; 3] {
+    todo!()
 }
 
 /////////////// CONVENIENCE EXTENSIONS /////////////////////

@@ -1,6 +1,8 @@
 use crate::{
     bxdf::{Bsdf, Bxdfs, diffuse_bxdf::DiffuseBxdf},
-    math::Vec3,
+    light::LightLiSample,
+    math::{Vec3, sample_uniform_triangle},
+    sampler::Sample2d,
     spectrum::sampled_spectrum::SampledSpectrum,
 };
 
@@ -21,6 +23,21 @@ impl Triangle {
             c,
             reflectance,
         }
+    }
+
+    pub fn sample(&self, u: Sample2d) -> (Vec3, Vec3, f32) {
+        let b = sample_uniform_triangle(u);
+        let p = b[0] * &self.a + b[1] * &self.b + b[2] * &self.c;
+        let n = self.get_normal(&p);
+        let pdf = 1.0 / self.area();
+        (p, n, pdf)
+    }
+
+    fn area(&self) -> f32 {
+        let ab = &self.b - &self.a;
+        let ac = &self.c - &self.a;
+
+        0.5 * ab.cross(&ac).mag()
     }
 }
 
@@ -65,7 +82,7 @@ impl RayOps for Triangle {
         }
     }
 
-    fn get_normal(&self, _point: &Vec3) -> Vec3 {
+    fn get_normal(&self, _: &Vec3) -> Vec3 {
         let ab = &self.b - &self.a;
         let ac = &self.c - &self.a;
 

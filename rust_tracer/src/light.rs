@@ -1,5 +1,8 @@
+mod area_light;
 mod point_light;
+mod uniform_light_sampler;
 
+pub use area_light::AreaLight;
 pub use point_light::PointLight;
 
 use crate::{
@@ -7,6 +10,22 @@ use crate::{
     sampler::Sample2d,
     spectrum::sampled_spectrum::{SampledSpectrum, SampledWavelengths},
 };
+
+pub enum Lights {
+    PointLight(PointLight),
+    AreaLight(AreaLight),
+}
+
+pub struct SampledLight<'a> {
+    light: &'a Lights,
+    prob: f32, // discrete probability that it was sampled
+}
+
+impl<'a> SampledLight<'a> {
+    pub fn new(light: &'a Lights, prob: f32) -> Self {
+        Self { light, prob }
+    }
+}
 
 pub trait Light {
     fn phi(&self, lambdas: &SampledWavelengths) -> SampledSpectrum;
@@ -29,6 +48,11 @@ pub trait Light {
         lambdas: &SampledWavelengths,
     ) -> SampledSpectrum;
     // fn le(&self, origin: Vec3, dir: Vec3, lambdas: &SampledWavelengths) -> SampledSpectrum;
+}
+
+pub trait LightSampler<'a> {
+    fn sample(&'a self, ctx: &LightSampleContext, u: f32) -> Option<SampledLight<'a>>;
+    // fn pmf(&'a self, ctx: &LightSampleContext, light: &Lights) -> f32;
 }
 
 pub struct LightSampleContext {
